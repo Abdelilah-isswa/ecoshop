@@ -88,12 +88,13 @@ class OrderController extends Controller
             ]);
 
             // attach products (pivot)
-            foreach ($cartItems as $item) {
-                $order->products()->attach($item->product_id, [
-                    'quantity' => $item->quantity,
-                    'price' => $item->product->price
+             foreach($cartItems as $item){
+                $order->orderItems()->create([
+                    'product_id'=>$item->product_id,
+                    'quantity'=> $item->quantity,
+                    'price'=> $item->product->price
                 ]);
-            }
+             }
 
             // clear cart
             CartItem::where('user_id', $user->id)->delete();
