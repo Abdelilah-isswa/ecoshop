@@ -11,20 +11,34 @@ use App\Http\Requests\UpdateProductRequest;
 //ProductController : lister/voir détails/filtrer par catégorie
 class ProductController extends Controller
 {
-        public function __construct(){
-            $this->middleware('admin')->only(['store','update','destroy']);
-        }
-    public function index(Request $request)
-    {
-        $query = Product::query();
+       
+public function index(Request $request)
+{
+    $query = Product::query();
 
-        if ($request->has('category_id')) {
-            $query->where('category_id', $request->category_id);
-        }
-
-        $products = $query->paginate(10); // pagination simple
-        return response()->json($products);
+    if ($request->has('category_id')) {
+        $query->where('category_id', $request->category_id);
     }
+
+    $products = $query->paginate(10);
+
+    return response()->json([
+        'data' => $products->items(),
+        'links' => [
+            'first' => $products->url(1),
+            'last' => $products->url($products->lastPage()),
+            'prev' => $products->previousPageUrl(),
+            'next' => $products->nextPageUrl(),
+        ],
+        'meta' => [
+            'current_page' => $products->currentPage(),
+            'last_page' => $products->lastPage(),
+            'per_page' => $products->perPage(),
+            'total' => $products->total(),
+        ],
+    ]);
+}
+
 
     // Voir le détail d’un produit
     public function show($id)
