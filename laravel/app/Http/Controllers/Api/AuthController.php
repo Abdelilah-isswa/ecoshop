@@ -22,7 +22,8 @@ class AuthController extends Controller
             'email'=> $request->email,
             'password'=>hash::make($request->password)
         ]);
-        return response()->json($user,201);
+        $token = $user->createToken('API Token')->plainTextToken;
+        return response()->json(['user'=>$user,'token'=>$token],201);
 
     }
 
@@ -36,7 +37,7 @@ class AuthController extends Controller
             return response()->json(['message'=>'not the correct info'],401);
         }
         $token = $user->createToken('API Token')->plainTextToken;
-        return response()->json(['token'=>$token],);
+        return response()->json(['token'=>$token,'user'=>$user]);
 
     }
     public function logout(Request $request){
