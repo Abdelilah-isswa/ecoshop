@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\ProductResource;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
-
+//ProductController : lister/voir détails/filtrer par catégorie
 class ProductController extends Controller
 {
     // 🔹 GET /api/products

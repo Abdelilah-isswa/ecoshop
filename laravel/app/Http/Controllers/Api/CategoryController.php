@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-
+//CategoryController : lister/créer/éditer (admin)
 class CategoryController extends Controller
 {
     /**

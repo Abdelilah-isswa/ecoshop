@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-
+//CartController : add/remove/update items
 class CartController extends Controller
 {
     /**
