@@ -3,7 +3,10 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
-
+use App\Events\OrderPlaced;
+use App\Listeners\sendorderconfirmationemail;
+use App\Listeners\updateStock;
+use Illuminate\Support\Facades\Event;
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -19,6 +22,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Event::listen(OrderPlaced::class,sendorderconfirmationemail::class);
+        Event::listen(OrderPlaced::class,updateStock::class);
     }
 }

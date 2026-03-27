@@ -43,7 +43,7 @@ class CategoryControllerTest extends TestCase
 
         $response = $this->postJson('/api/categories', [
             'name' => 'Electronics',
-            'description' => 'Electronic products',
+            
         ]);
 
         $response->assertStatus(201)

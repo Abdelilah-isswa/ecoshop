@@ -17,7 +17,7 @@ class CategoryController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            
         ]);
 
         $category = Category::create($request->only('name', 'description'));
@@ -37,7 +37,7 @@ class CategoryController extends Controller
 
         $request->validate([
             'name' => 'sometimes|string|max:255',
-            'description' => 'nullable|string',
+            
         ]);
 
         $category->update($request->only('name', 'description'));
